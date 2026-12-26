@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Transaction History</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        .header {
+            background: #17365d;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            color: #17365d;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #17365d;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f5f8fc;
+        }
+
+        .confidence {
+            font-weight: bold;
+            color: #16803c;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 18px;
+            background: #17365d;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back-button:hover {
+            background: #0f2745;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="header">
+
+        <h1>AI-Powered Tax Compliance System</h1>
+
+        <p>Transaction History</p>
+
+    </div>
+
+
+    <div class="container">
+
+        <a href="/" class="back-button">
+            ← Back to Classification
+        </a>
+        <a href="/compliance">📋 Compliance Management</a>
+
+
+        <div class="card">
+
+            <h2>Transaction History</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Transaction</th>
+
+                        <th>Amount (₹)</th>
+
+                        <th>Tax Category</th>
+
+                        <th>Confidence</th>
+
+                        <th>Date & Time</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="transactionTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        async function loadTransactions() {
+
+            try {
+
+                const response =
+                    await fetch("/transactions");
+
+                const transactions =
+                    await response.json();
+
+                const table =
+                    document.getElementById(
+                        "transactionTable"
+                    );
+
+
+                table.innerHTML = "";
+
+
+                if (transactions.length === 0) {
+
+                    table.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="empty">
+                                No transactions found.
+                            </td>
+                        </tr>
+                    `;
+
+                    return;
+                }
+
+
+                transactions.forEach(function(transaction) {
+
+                    const row = document.createElement("tr");
+
+
+                    row.innerHTML = `
+
+                        <td>
+                            ${transaction.id}
+                        </td>
+
+                        <td>
+                            ${transaction.transaction}
+                        </td>
+
+                        <td>
+                            ₹${Number(
+                                transaction.amount
+                            ).toLocaleString("en-IN")}
+                        </td>
+
+                        <td>
+                            ${transaction.tax_category}
+                        </td>
+
+                        <td class="confidence">
+                            ${transaction.confidence}%
+                        </td>
+
+                        <td>
+                            ${transaction.created_at}
+                        </td>
+
+                    `;
+
+
+                    table.appendChild(row);
+
+                });
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Error loading transactions:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        loadTransactions();
+
+    </script>
+
+</body>
+
+</html>

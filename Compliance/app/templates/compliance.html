@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Compliance Management</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #172b4d;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            background: #1d416d;
+            color: white;
+            text-align: center;
+            padding: 28px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        header p {
+            margin-top: 8px;
+        }
+
+        /* ================= CONTAINER ================= */
+
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 30px auto;
+        }
+
+        /* ================= NAVIGATION ================= */
+
+        .navigation {
+            margin-bottom: 20px;
+        }
+
+        .navigation a {
+            display: inline-block;
+            background: #1d416d;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 5px;
+            margin-right: 8px;
+        }
+
+        .navigation a:hover {
+            background: #143252;
+        }
+
+        /* ================= SUMMARY ================= */
+
+        .summary {
+            display: grid;
+            grid-template-columns:
+                repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .summary-card h3 {
+            margin: 0 0 10px;
+            font-size: 15px;
+        }
+
+        .summary-card .number {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .total {
+            border-top: 5px solid #1d416d;
+        }
+
+        .completed {
+            border-top: 5px solid #28a745;
+        }
+
+        .pending {
+            border-top: 5px solid #ffc107;
+        }
+
+        .overdue {
+            border-top: 5px solid #dc3545;
+        }
+
+        .soon {
+            border-top: 5px solid #fd7e14;
+        }
+
+        /* ================= FORM ================= */
+
+        .form-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .form-card h2 {
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .add-button {
+            background: #1d416d;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .add-button:hover {
+            background: #143252;
+        }
+
+        /* ================= TABLE ================= */
+
+        .table-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #1d416d;
+            color: white;
+            padding: 13px;
+            text-align: left;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* ================= STATUS ================= */
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-overdue {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-soon {
+            background: #ffe5d0;
+            color: #8a3d00;
+        }
+
+        /* ================= PRIORITY ================= */
+
+        .priority {
+            font-weight: bold;
+        }
+
+        .priority-High {
+            color: #dc3545;
+        }
+
+        .priority-Medium {
+            color: #fd7e14;
+        }
+
+        .priority-Low {
+            color: #28a745;
+        }
+
+        .priority-Overdue {
+            color: #dc3545;
+        }
+
+        /* ================= DELETE ================= */
+
+        .delete-button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .delete-button:hover {
+            background: #b02a37;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            .summary {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>AI-Powered Tax Compliance System</h1>
+
+    <p>Compliance Management</p>
+
+</header>
+
+
+<div class="container">
+
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <div class="navigation">
+
+        <a href="/">
+            ← Classification
+        </a>
+
+        <a href="/history">
+            📋 Transaction History
+        </a>
+
+        <a href="/dashboard">
+            📊 Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- ================= SUMMARY ================= -->
+
+    <div class="summary">
+
+
+        <div class="summary-card total">
+
+            <h3>Total Compliance</h3>
+
+            <div class="number">
+                {{ summary.total }}
+            </div>
+
+        </div>
+
+
+        <div class="summary-card completed">
+
+            <h3>Completed</h3>
+
+            <div class="number">
+                {{ summary.completed }}
+            </div>
+
+        </div>
+
+
+        <div class="summary-card pending">
+
+            <h3>Pending</h3>
+
+            <div class="number">
+                {{ summary.pending }}
+            </div>
+
+        </div>
+
+
+        <div class="summary-card overdue">
+
+            <h3>Overdue</h3>
+
+            <div class="number">
+                {{ summary.overdue }}
+            </div>
+
+        </div>
+
+
+        <div class="summary-card soon">
+
+            <h3>Due Soon</h3>
+
+            <div class="number">
+                {{ summary.due_soon }}
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ================= ADD COMPLIANCE ================= -->
+
+    <div class="form-card">
+
+        <h2>➕ Add Compliance</h2>
+
+        <form action="/add-compliance"
+              method="POST"
+              onsubmit="addCompliance(event)">
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Compliance Type
+                    </label>
+
+                    <select name="compliance_type"
+                            required>
+
+                        <option value="">
+                            Select Type
+                        </option>
+
+                        <option value="GST">
+                            GST
+                        </option>
+
+                        <option value="TDS">
+                            TDS
+                        </option>
+
+                        <option value="Income Tax">
+                            Income Tax
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Compliance Title
+                    </label>
+
+                    <input type="text"
+                           name="title"
+                           placeholder="Example: GSTR-1 Filing"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Tax Period
+                    </label>
+
+                    <input type="text"
+                           name="period"
+                           placeholder="Example: August 2026"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Due Date
+                    </label>
+
+                    <input type="date"
+                           name="due_date"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Status
+                    </label>
+
+                    <select name="status">
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Completed">
+                            Completed
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Notes
+                    </label>
+
+                    <input type="text"
+                           name="notes"
+                           placeholder="Optional notes">
+
+                </div>
+
+
+                <div class="full-width">
+
+                    <button class="add-button"
+                            type="submit">
+
+                        Add Compliance
+
+                    </button>
+
+                </div>
+
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+
+    <!-- ================= COMPLIANCE TABLE ================= -->
+
+    <div class="table-card">
+
+        <h2>📅 Compliance Schedule</h2>
+
+
+        {% if compliances %}
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Type</th>
+
+                    <th>Compliance</th>
+
+                    <th>Period</th>
+
+                    <th>Due Date</th>
+
+                    <th>Days Left</th>
+
+                    <th>Status</th>
+
+                    <th>Priority</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+            {% for item in compliances %}
+
+
+                <tr>
+
+
+                    <td>
+                        {{ item.id }}
+                    </td>
+
+
+                    <td>
+                        {{ item.compliance_type }}
+                    </td>
+
+
+                    <td>
+                        <strong>
+                            {{ item.title }}
+                        </strong>
+                    </td>
+
+
+                    <td>
+                        {{ item.period }}
+                    </td>
+
+
+                    <td>
+                        {{ item.due_date }}
+                    </td>
+
+
+                    <td>
+
+                        {% if item.days_left < 0 %}
+
+                            <span style="color:#dc3545;">
+                                {{ item.days_left|abs }} days overdue
+                            </span>
+
+                        {% elif item.days_left == 0 %}
+
+                            <strong style="color:#dc3545;">
+                                Due Today
+                            </strong>
+
+                        {% else %}
+
+                            {{ item.days_left }} days
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if item.display_status == "Completed" %}
+
+                            <span class="status status-completed">
+                                Completed
+                            </span>
+
+                        {% elif item.display_status == "Overdue" %}
+
+                            <span class="status status-overdue">
+                                Overdue
+                            </span>
+
+                        {% elif item.display_status == "Due Soon" %}
+
+                            <span class="status status-soon">
+                                Due Soon
+                            </span>
+
+                        {% else %}
+
+                            <span class="status status-pending">
+                                Upcoming
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="priority priority-{{ item.priority }}">
+
+                            {{ item.priority }}
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <button class="delete-button"
+                                onclick="deleteCompliance({{ item.id }})">
+
+                            Delete
+
+                        </button>
+
+                    </td>
+
+
+                </tr>
+
+
+            {% endfor %}
+
+
+            </tbody>
+
+        </table>
+
+
+        {% else %}
+
+
+        <div style="
+            padding:40px;
+            text-align:center;
+            color:#777;
+        ">
+
+            <h3>No compliance records yet.</h3>
+
+            <p>
+                Add your first GST, TDS or Income Tax compliance above.
+            </p>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+// ============================================================
+// ADD COMPLIANCE
+// ============================================================
+
+function addCompliance(event) {
+
+    event.preventDefault();
+
+    const form = event.target;
+
+    const formData = new FormData(form);
+
+
+    fetch("/add-compliance", {
+
+        method: "POST",
+
+        body: formData
+
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        if (data.success) {
+
+            alert("Compliance added successfully!");
+
+            window.location.reload();
+
+        } else {
+
+            alert(data.message);
+
+        }
+
+    })
+
+    .catch(error => {
+
+        alert("Error adding compliance.");
+
+        console.error(error);
+
+    });
+
+}
+
+
+// ============================================================
+// DELETE COMPLIANCE
+// ============================================================
+
+function deleteCompliance(id) {
+
+    const confirmation =
+        confirm("Are you sure you want to delete this compliance?");
+
+
+    if (!confirmation) {
+
+        return;
+
+    }
+
+
+    fetch("/delete-compliance/" + id, {
+
+        method: "POST"
+
+    })
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        if (data.success) {
+
+            alert("Compliance deleted successfully!");
+
+            window.location.reload();
+
+        } else {
+
+            alert(data.message);
+
+        }
+
+    })
+
+    .catch(error => {
+
+        alert("Error deleting compliance.");
+
+        console.error(error);
+
+    });
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

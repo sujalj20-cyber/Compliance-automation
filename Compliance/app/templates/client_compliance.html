@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Compliance</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #172b4d;
+        }
+
+        .header {
+            background: #1f4775;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+        }
+
+        .header p {
+            margin: 0;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            background: #1f4775;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        /* =====================================================
+           SUMMARY CARDS
+           ===================================================== */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .summary-card h3 {
+            margin: 0 0 10px;
+            font-size: 16px;
+            color: #444;
+        }
+
+        .summary-card strong {
+            font-size: 28px;
+            color: #1f4775;
+        }
+
+        /* =====================================================
+           MAIN CARD
+           ===================================================== */
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        /* =====================================================
+           TABLE
+           ===================================================== */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #1f4775;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* =====================================================
+           STATUS COLORS
+           ===================================================== */
+
+        .completed {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .overdue {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .soon {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .upcoming {
+            color: #1f4775;
+            font-weight: bold;
+        }
+
+        /* =====================================================
+           MOBILE
+           ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 800px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <div class="header">
+
+        <h1>
+            My Compliance
+        </h1>
+
+        <p>
+            AI Tax Compliance System
+        </p>
+
+    </div>
+
+
+    <div class="container">
+
+        <!-- =================================================
+             BACK BUTTON
+             ================================================= -->
+
+        <a
+            href="/client-dashboard"
+            class="back"
+        >
+            ← Back to Client Portal
+        </a>
+
+
+        <!-- =================================================
+             SUMMARY CARDS
+             ================================================= -->
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+
+                <h3>
+                    Total
+                </h3>
+
+                <strong>
+                    {{ summary.total }}
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <h3>
+                    Completed
+                </h3>
+
+                <strong>
+                    {{ summary.completed }}
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <h3>
+                    Pending
+                </h3>
+
+                <strong>
+                    {{ summary.pending }}
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <h3>
+                    Due Soon
+                </h3>
+
+                <strong>
+                    {{ summary.due_soon }}
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <h3>
+                    Overdue
+                </h3>
+
+                <strong>
+                    {{ summary.overdue }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             COMPLIANCE TABLE
+             ================================================= -->
+
+        <div class="card">
+
+            <h2>
+                My Compliance Tasks
+            </h2>
+
+
+            {% if compliances %}
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Type
+                        </th>
+
+                        <th>
+                            Title
+                        </th>
+
+                        <th>
+                            Tax Period
+                        </th>
+
+                        <th>
+                            Due Date
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Priority
+                        </th>
+
+                        <th>
+                            Days Left
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for item in compliances %}
+
+                    <tr>
+
+                        <td>
+                            {{ item.compliance_type }}
+                        </td>
+
+
+                        <td>
+                            {{ item.title }}
+                        </td>
+
+
+                        <td>
+                            {{ item.period }}
+                        </td>
+
+
+                        <td>
+                            {{ item.due_date }}
+                        </td>
+
+
+                        <td>
+
+                            {% if item.display_status == "Completed" %}
+
+                                <span class="completed">
+                                    Completed
+                                </span>
+
+                            {% elif item.display_status == "Overdue" %}
+
+                                <span class="overdue">
+                                    Overdue
+                                </span>
+
+                            {% elif item.display_status == "Due Soon" %}
+
+                                <span class="soon">
+                                    Due Soon
+                                </span>
+
+                            {% elif item.display_status == "Due Today" %}
+
+                                <span class="soon">
+                                    Due Today
+                                </span>
+
+                            {% else %}
+
+                                <span class="upcoming">
+                                    {{ item.display_status }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+                            {{ item.priority }}
+                        </td>
+
+
+                        <td>
+                            {{ item.days_left }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+
+            {% else %}
+
+            <p>
+                No compliance tasks found for this client.
+            </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

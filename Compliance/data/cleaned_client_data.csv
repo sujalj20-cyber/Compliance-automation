@@ -1,0 +1,53 @@
+PAN,Particulars,Amount,Financial Year,Date,Missing_Particulars,Missing_Amount,Missing_Date,Missing_PAN,Invalid_PAN,Duplicate_Record,Data_Quality_Issue,Issue_Type
+ABCDE1234F,TDS deducted by employer,35599.3,2023-24,2023-07-25,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Capital gain on shares sold,163777.76,2023-24,2023-05-17,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Advance tax paid,53424.96,2023-24,2023-11-28,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Rent received from property,122632.99,2023-24,2023-09-18,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Rent received from property,227877.55,2023-24,2023-08-28,False,False,False,False,False,True,True,Duplicate Transaction
+ABCDE1234F,Advance tax paid,92163.69,2023-24,2023-11-23,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Misc payment,1796.13,2023-24,2024-03-23,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,TDS deducted by employer,53863.21,2023-24,2023-08-21,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Advance tax paid,78444.98,2023-24,2023-04-19,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Advance tax paid,56313.66,2023-24,2023-04-01,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Rent received from property,75850.76,2023-24,2023-08-08,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Misc payment,1948.0,2023-24,2023-07-06,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Donation to PM relief fund 80G,16186.96,2023-24,2024-03-29,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Medical Insurance Premium 80D,6084.08,2023-24,2023-12-22,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,LIC premium paid 80C,124876.93,2023-24,2023-08-23,False,False,False,False,False,True,True,Duplicate Transaction
+ABCDE1234F,Medical Insurance Premium 80D,8812.21,2023-24,2024-02-01,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Advance tax paid,16282.91,2023-24,2023-10-30,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Capital gain on shares sold,174526.66,2023-24,2023-11-23,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Capital gain on shares sold,91197.99,2023-24,2023-04-27,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Basic Salary received,427270.53,2023-24,2023-11-29,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,TDS deducted by employer,57905.87,2023-24,2023-10-30,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Rent received from property,227877.55,2023-24,2023-08-28,False,False,False,False,False,True,True,Duplicate Transaction
+ABCDE1234F,PPF contribution 80C,131758.04,2023-24,2023-11-12,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,PPF contribution 80C,26229.02,2023-24,2023-10-24,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,LIC premium paid 80C,102761.7,2023-24,2023-10-23,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Fixed Deposit interest,14346.97,2023-24,2023-06-07,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,TDS deducted by employer,,2023-24,2023-06-09,False,True,False,False,False,False,True,Missing Amount
+ABCDE1234F,Freelance professional fee received,86865.55,2023-24,2023-10-14,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Interest on Savings Account,5457.96,2023-24,2023-04-19,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,HRA component,118293.87,2023-24,2023-06-18,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,PPF contribution 80C,140794.78,2023-24,2023-12-16,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,PPF contribution 80C,97168.74,2023-24,2023-12-12,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,LIC premium paid 80C,124876.93,2023-24,2023-08-23,False,False,False,False,False,True,True,Duplicate Transaction
+ABCDE1234F,Fixed Deposit interest,34960.45,2023-24,2023-10-28,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Advance tax paid,34255.99,2023-24,2023-04-21,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Freelance professional fee received,275760.45,2023-24,2023-10-13,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Donation to PM relief fund 80G,,2023-24,2023-12-07,False,True,False,False,False,False,True,Missing Amount
+ABCDE1234F,Rent received from property,81856.7,2023-24,2024-02-17,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Fixed Deposit interest,38666.89,2023-24,2024-01-20,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Savings account interest 80TTA,7806.42,2023-24,2023-11-27,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Advance tax paid,23373.59,2023-24,2024-01-01,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Freelance professional fee received,,2023-24,2024-01-26,False,True,False,False,False,False,True,Missing Amount
+ABCDE1234F,Interest on Savings Account,5520.62,2023-24,2024-01-28,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Fixed Deposit interest,20987.53,2023-24,2023-06-14,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Rent received from property,122122.31,2023-24,2024-01-08,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,PPF contribution 80C,67630.31,2023-24,2023-12-10,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,PPF contribution 80C,103818.69,2023-24,2023-06-22,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Interest on Savings Account,3796.75,2023-24,2023-04-08,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Savings account interest 80TTA,5890.87,2023-24,2023-11-20,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Donation to PM relief fund 80G,19064.94,2023-24,2024-03-10,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Interest on Savings Account,9972.51,2023-24,2023-11-10,False,False,False,False,False,False,False,No Issue
+ABCDE1234F,Medical Insurance Premium 80D,24768.28,2023-24,2024-02-28,False,False,False,False,False,False,False,No Issue

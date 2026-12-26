@@ -1,0 +1,8 @@
+PAN,Particulars,Amount,Financial Year,Date,Missing_Particulars,Missing_Amount,Missing_Date,Missing_PAN,Invalid_PAN,Duplicate_Record,Data_Quality_Issue,Issue_Type
+ABCDE1234F,Rent received from property,227877.55,2023-24,2023-08-28,False,False,False,False,False,True,True,Duplicate Transaction
+ABCDE1234F,LIC premium paid 80C,124876.93,2023-24,2023-08-23,False,False,False,False,False,True,True,Duplicate Transaction
+ABCDE1234F,Rent received from property,227877.55,2023-24,2023-08-28,False,False,False,False,False,True,True,Duplicate Transaction
+ABCDE1234F,TDS deducted by employer,,2023-24,2023-06-09,False,True,False,False,False,False,True,Missing Amount
+ABCDE1234F,LIC premium paid 80C,124876.93,2023-24,2023-08-23,False,False,False,False,False,True,True,Duplicate Transaction
+ABCDE1234F,Donation to PM relief fund 80G,,2023-24,2023-12-07,False,True,False,False,False,False,True,Missing Amount
+ABCDE1234F,Freelance professional fee received,,2023-24,2024-01-26,False,True,False,False,False,False,True,Missing Amount

@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Bulk Transaction Upload
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f4f6f9;
+
+            color: #172b4d;
+        }
+
+
+        .header {
+
+            background: #1f4775;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 28px 20px;
+        }
+
+
+        .header h1 {
+
+            margin: 0;
+
+            font-size: 30px;
+        }
+
+
+        .header p {
+
+            margin-top: 8px;
+
+            margin-bottom: 0;
+        }
+
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1200px;
+
+            margin: 35px auto;
+        }
+
+
+        .navigation {
+
+            margin-bottom: 20px;
+        }
+
+
+        .navigation a {
+
+            display: inline-block;
+
+            background: #1f4775;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 11px 18px;
+
+            border-radius: 5px;
+
+            margin-right: 8px;
+        }
+
+
+        .card {
+
+            background: white;
+
+            border-radius: 10px;
+
+            padding: 28px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 3px 12px
+                rgba(0, 0, 0, 0.08);
+        }
+
+
+        .card h2 {
+
+            margin-top: 0;
+
+            color: #1f4775;
+        }
+
+
+        .upload-area {
+
+            border: 2px dashed #1f4775;
+
+            border-radius: 8px;
+
+            padding: 35px;
+
+            text-align: center;
+
+            background: #f8fbff;
+
+            margin-top: 20px;
+        }
+
+
+        input[type="file"] {
+
+            margin: 20px 0;
+
+            font-size: 16px;
+        }
+
+
+        .button {
+
+            display: inline-block;
+
+            background: #1f4775;
+
+            color: white;
+
+            border: none;
+
+            padding: 12px 25px;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+        }
+
+
+        .button:hover {
+
+            background: #16375c;
+        }
+
+
+        .error {
+
+            background: #ffe5e5;
+
+            color: #b00020;
+
+            padding: 15px;
+
+            border-radius: 5px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .success-box {
+
+            display: flex;
+
+            gap: 20px;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 25px;
+        }
+
+
+        .summary {
+
+            flex: 1;
+
+            min-width: 180px;
+
+            background: #f5f8fc;
+
+            padding: 20px;
+
+            border-radius: 8px;
+
+            text-align: center;
+
+            border-top: 4px solid #1f4775;
+        }
+
+
+        .summary h3 {
+
+            margin: 0;
+
+            font-size: 28px;
+
+            color: #1f4775;
+        }
+
+
+        .summary p {
+
+            margin-bottom: 0;
+        }
+
+
+        .table-container {
+
+            overflow-x: auto;
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            margin-top: 15px;
+        }
+
+
+        th {
+
+            background: #1f4775;
+
+            color: white;
+
+            padding: 13px;
+
+            text-align: left;
+        }
+
+
+        td {
+
+            padding: 12px;
+
+            border-bottom:
+                1px solid #ddd;
+        }
+
+
+        tr:hover {
+
+            background: #f7f9fc;
+        }
+
+
+        .high-confidence {
+
+            color: #198754;
+
+            font-weight: bold;
+        }
+
+
+        .low-confidence {
+
+            color: #d97706;
+
+            font-weight: bold;
+        }
+
+
+        .error-status {
+
+            color: #dc3545;
+
+            font-weight: bold;
+        }
+
+
+        .instructions {
+
+            background: #eef5ff;
+
+            border-left:
+                4px solid #1f4775;
+
+            padding: 18px;
+
+            margin-top: 20px;
+
+            border-radius: 5px;
+        }
+
+
+        code {
+
+            background: #e8edf5;
+
+            padding: 3px 6px;
+
+            border-radius: 4px;
+        }
+
+
+        .footer {
+
+            text-align: center;
+
+            color: #777;
+
+            padding: 20px;
+
+            margin-top: 30px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================================================= -->
+    <!-- HEADER -->
+    <!-- ================================================= -->
+
+    <div class="header">
+
+        <h1>
+            AI-Powered Tax Compliance System
+        </h1>
+
+        <p>
+            Bulk Transaction Upload & AI Classification
+        </p>
+
+    </div>
+
+
+    <div class="container">
+
+
+        <!-- ================================================= -->
+        <!-- NAVIGATION -->
+        <!-- ================================================= -->
+
+        <div class="navigation">
+
+            <a href="/">
+                ← Classification
+            </a>
+
+            <a href="/history">
+                Transaction History
+            </a>
+
+            <a href="/dashboard">
+                Dashboard
+            </a>
+
+            <a href="/compliance">
+                Compliance Management
+            </a>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- ERROR -->
+        <!-- ================================================= -->
+
+        {% if error %}
+
+        <div class="error">
+
+            ❌ {{ error }}
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- ================================================= -->
+        <!-- UPLOAD CARD -->
+        <!-- ================================================= -->
+
+        <div class="card">
+
+            <h2>
+                📁 Upload Transactions
+            </h2>
+
+            <p>
+                Upload a CSV file containing multiple
+                financial transactions. The AI model will
+                automatically classify each transaction
+                into its appropriate tax category.
+            </p>
+
+
+            <div class="upload-area">
+
+                <h3>
+                    Select CSV File
+                </h3>
+
+                <form
+                    action="/bulk-upload"
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+
+                    <input
+                        type="file"
+                        name="file"
+                        accept=".csv"
+                        required
+                    >
+
+                    <br>
+
+                    <button
+                        type="submit"
+                        class="button"
+                    >
+                        Analyze Transactions
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="instructions">
+
+                <strong>
+                    CSV Format:
+                </strong>
+
+                <p>
+                    Your CSV should contain these columns:
+                </p>
+
+                <ul>
+
+                    <li>
+                        <code>Particulars</code>
+                        — Transaction description
+                    </li>
+
+                    <li>
+                        <code>Amount</code>
+                        — Transaction amount
+                    </li>
+
+                </ul>
+
+
+                <p>
+                    Example:
+                </p>
+
+
+                <pre>Particulars,Amount
+Interest earned from savings account,25000
+LIC premium paid under section 80C,50000
+Rent received from residential property,30000
+TDS deducted by employer,15000
+Capital gain on shares sold,45000</pre>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- RESULTS -->
+        <!-- ================================================= -->
+
+        {% if results %}
+
+        <div class="card">
+
+            <h2>
+                📊 Classification Results
+            </h2>
+
+
+            <!-- SUMMARY -->
+
+            <div class="success-box">
+
+
+                <div class="summary">
+
+                    <h3>
+                        {{ total }}
+                    </h3>
+
+                    <p>
+                        Total Rows
+                    </p>
+
+                </div>
+
+
+                <div class="summary">
+
+                    <h3>
+                        {{ successful }}
+                    </h3>
+
+                    <p>
+                        Successfully Classified
+                    </p>
+
+                </div>
+
+
+                <div class="summary">
+
+                    <h3>
+                        {{ failed }}
+                    </h3>
+
+                    <p>
+                        Failed / Invalid
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Row
+                            </th>
+
+                            <th>
+                                Transaction
+                            </th>
+
+                            <th>
+                                Amount (₹)
+                            </th>
+
+                            <th>
+                                Tax Category
+                            </th>
+
+                            <th>
+                                AI Confidence
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for result in results %}
+
+                        <tr>
+
+                            <td>
+                                {{ result.row }}
+                            </td>
+
+
+                            <td>
+                                {{ result.transaction }}
+                            </td>
+
+
+                            <td>
+
+                                {% if result.amount != "-" %}
+
+                                    ₹{{ "%.2f"|format(result.amount|float) }}
+
+                                {% else %}
+
+                                    -
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+                                {{ result.category }}
+                            </td>
+
+
+                            <td>
+
+                                {% if result.confidence != "-" %}
+
+                                    {% if result.confidence|float >= 80 %}
+
+                                    <span class="high-confidence">
+
+                                        {{ result.confidence }}%
+
+                                    </span>
+
+                                    {% else %}
+
+                                    <span class="low-confidence">
+
+                                        {{ result.confidence }}%
+
+                                    </span>
+
+                                    {% endif %}
+
+                                {% else %}
+
+                                    -
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+                                {% if result.status == "Automatically Classified" %}
+
+                                    <span class="high-confidence">
+
+                                        ✓ {{ result.status }}
+
+                                    </span>
+
+                                {% elif result.status == "Manual Review Required" %}
+
+                                    <span class="low-confidence">
+
+                                        ⚠ {{ result.status }}
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="error-status">
+
+                                        {{ result.status }}
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+
+    <div class="footer">
+
+        AI-Powered Tax Compliance &
+        Transaction Bifurcation System
+
+    </div>
+
+
+</body>
+
+</html>

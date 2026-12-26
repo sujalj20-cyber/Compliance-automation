@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        AI Tax Compliance System
+    </title>
+
+
+    <style>
+
+        /* ==================================================
+           GENERAL PAGE
+        ================================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+
+        body {
+
+            background: #f4f6f9;
+
+            color: #222;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* ==================================================
+           HEADER
+        ================================================== */
+
+        .header {
+
+            background: #17365d;
+
+            color: white;
+
+            padding: 30px;
+
+            text-align: center;
+
+        }
+
+
+        .header h1 {
+
+            font-size: 32px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .header p {
+
+            font-size: 16px;
+
+        }
+
+
+        /* ==================================================
+           MAIN CONTAINER
+        ================================================== */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 950px;
+
+            margin: 45px auto;
+
+        }
+
+
+        /* ==================================================
+           MAIN CARD
+        ================================================== */
+
+        .card {
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 4px 20px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+        .card h2 {
+
+            color: #17365d;
+
+            margin-bottom: 10px;
+
+            font-size: 26px;
+
+        }
+
+
+        .description {
+
+            color: #666;
+
+            margin-bottom: 25px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* ==================================================
+           FORM LABELS
+        ================================================== */
+
+        label {
+
+            display: block;
+
+            margin-top: 18px;
+
+            margin-bottom: 8px;
+
+            font-weight: bold;
+
+            color: #17365d;
+
+        }
+
+
+        /* ==================================================
+           TEXTAREA
+        ================================================== */
+
+        textarea {
+
+            width: 100%;
+
+            height: 120px;
+
+            padding: 15px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 8px;
+
+            resize: vertical;
+
+            font-size: 16px;
+
+        }
+
+
+        textarea:focus {
+
+            outline: none;
+
+            border-color: #17365d;
+
+        }
+
+
+        /* ==================================================
+           AMOUNT INPUT
+        ================================================== */
+
+        input[type="number"] {
+
+            width: 100%;
+
+            padding: 15px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 8px;
+
+            font-size: 16px;
+
+        }
+
+
+        input[type="number"]:focus {
+
+            outline: none;
+
+            border-color: #17365d;
+
+        }
+
+
+        /* ==================================================
+           ANALYZE BUTTON
+        ================================================== */
+
+        button {
+
+            margin-top: 25px;
+
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #17365d;
+
+            color: white;
+
+            font-size: 17px;
+
+            cursor: pointer;
+
+        }
+
+
+        button:hover {
+
+            background: #0f2745;
+
+        }
+
+
+        button:disabled {
+
+            background: #777;
+
+            cursor: not-allowed;
+
+        }
+
+
+        /* ==================================================
+           RESULT CARD
+        ================================================== */
+
+        .result {
+
+            margin-top: 30px;
+
+            padding: 25px;
+
+            border-radius: 10px;
+
+            background: #eef5ff;
+
+            border-left: 5px solid #17365d;
+
+            display: none;
+
+        }
+
+
+        .result h3 {
+
+            margin-bottom: 18px;
+
+            color: #17365d;
+
+            font-size: 22px;
+
+        }
+
+
+        .result p {
+
+            margin: 12px 0;
+
+            font-size: 16px;
+
+        }
+
+
+        .category {
+
+            font-weight: bold;
+
+            color: #17365d;
+
+        }
+
+
+        .confidence {
+
+            font-weight: bold;
+
+            color: #16803c;
+
+        }
+
+
+        /* ==================================================
+           ERROR MESSAGE
+        ================================================== */
+
+        .error {
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            background: #ffe6e6;
+
+            color: #b00020;
+
+            border-radius: 8px;
+
+            display: none;
+
+        }
+
+
+        /* ==================================================
+           FOOTER
+        ================================================== */
+
+        .footer {
+
+            text-align: center;
+
+            margin-top: 30px;
+
+            color: #777;
+
+            font-size: 13px;
+
+        }
+
+
+        /* ==================================================
+           RESPONSIVE DESIGN
+        ================================================== */
+
+        @media (max-width: 600px) {
+
+            .header h1 {
+
+                font-size: 25px;
+
+            }
+
+
+            .card {
+
+                padding: 22px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ==================================================
+         HEADER
+    ================================================== -->
+
+    <div class="header">
+
+        <h1>
+            AI-Powered Tax Compliance System
+        </h1>
+
+        <p>
+            Tax Transaction Bifurcation & Classification
+        </p>
+
+    </div>
+
+
+
+    <!-- ==================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <div class="container">
+
+        <div class="card">
+
+
+            <h2>
+                Transaction Classification
+            </h2>
+
+
+            <p class="description">
+
+                Enter a financial transaction description
+                and amount to identify its appropriate
+                tax category using the trained Machine
+                Learning model.
+
+            </p>
+
+
+
+            <!-- TRANSACTION DESCRIPTION -->
+
+            <label for="transaction">
+
+                Transaction Description
+
+            </label>
+
+
+            <textarea
+                id="transaction"
+                placeholder="Example: Interest earned from savings account"
+            ></textarea>
+
+
+
+            <!-- TRANSACTION AMOUNT -->
+
+            <label for="amount">
+
+                Transaction Amount (₹)
+
+            </label>
+
+
+            <input
+                type="number"
+                id="amount"
+                placeholder="Example: 25000"
+                min="0"
+                step="0.01"
+            >
+
+
+
+            <!-- ANALYZE BUTTON -->
+
+            <button
+                id="analyzeButton"
+                onclick="predictTransaction()"
+            >
+
+                Analyze Transaction
+
+            </button>
+
+
+
+            <!-- ==================================================
+                 RESULT
+            ================================================== -->
+
+            <div
+                class="result"
+                id="result"
+            >
+
+                <h3>
+                    Prediction Result
+                </h3>
+
+
+                <p>
+
+                    <strong>
+                        Transaction:
+                    </strong>
+
+                    <span id="resultTransaction"></span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Amount:
+                    </strong>
+
+                    ₹<span id="resultAmount"></span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Tax Category:
+                    </strong>
+
+                    <span
+                        id="resultCategory"
+                        class="category"
+                    ></span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Confidence:
+                    </strong>
+
+                    <span
+                        id="resultConfidence"
+                        class="confidence"
+                    ></span>%
+
+                </p>
+
+            </div>
+
+
+
+            <!-- ==================================================
+                 ERROR
+            ================================================== -->
+
+            <div
+                class="error"
+                id="error"
+            ></div>
+
+
+        </div>
+
+
+        <!-- ==================================================
+             FOOTER
+        ================================================== -->
+
+        <div class="footer">
+
+            AI-Powered Tax Compliance &
+            Transaction Bifurcation System
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==================================================
+         JAVASCRIPT
+    ================================================== -->
+
+    <script>
+
+
+        async function predictTransaction() {
+
+
+            // --------------------------------------------------
+            // GET INPUT VALUES
+            // --------------------------------------------------
+
+            const transaction =
+                document
+                .getElementById("transaction")
+                .value
+                .trim();
+
+
+            const amount =
+                document
+                .getElementById("amount")
+                .value;
+
+
+            const result =
+                document
+                .getElementById("result");
+
+
+            const error =
+                document
+                .getElementById("error");
+
+
+            const button =
+                document
+                .getElementById("analyzeButton");
+
+
+            // --------------------------------------------------
+            // HIDE OLD RESULTS
+            // --------------------------------------------------
+
+            result.style.display = "none";
+
+            error.style.display = "none";
+
+
+            // --------------------------------------------------
+            // VALIDATE TRANSACTION
+            // --------------------------------------------------
+
+            if (!transaction) {
+
+                error.innerText =
+                    "Please enter a transaction description.";
+
+                error.style.display = "block";
+
+                return;
+
+            }
+
+
+            // --------------------------------------------------
+            // VALIDATE AMOUNT
+            // --------------------------------------------------
+
+            if (!amount) {
+
+                error.innerText =
+                    "Please enter the transaction amount.";
+
+                error.style.display = "block";
+
+                return;
+
+            }
+
+
+            if (Number(amount) < 0) {
+
+                error.innerText =
+                    "Transaction amount cannot be negative.";
+
+                error.style.display = "block";
+
+                return;
+
+            }
+
+
+            // --------------------------------------------------
+            // DISABLE BUTTON
+            // --------------------------------------------------
+
+            button.disabled = true;
+
+            button.innerText = "Analyzing...";
+
+
+            try {
+
+
+                // --------------------------------------------------
+                // SEND REQUEST TO FLASK
+                // --------------------------------------------------
+
+                const response =
+                    await fetch("/predict", {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json"
+
+                        },
+
+                        body: JSON.stringify({
+
+                            transaction: transaction,
+
+                            amount: amount
+
+                        })
+
+                    });
+
+
+
+                // --------------------------------------------------
+                // GET RESPONSE
+                // --------------------------------------------------
+
+                const data =
+                    await response.json();
+
+
+
+                // --------------------------------------------------
+                // HANDLE ERROR
+                // --------------------------------------------------
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.error ||
+                        "Prediction failed."
+                    );
+
+                }
+
+
+
+                // --------------------------------------------------
+                // DISPLAY RESULT
+                // --------------------------------------------------
+
+                document
+                    .getElementById("resultTransaction")
+                    .innerText =
+                    data.transaction;
+
+
+                document
+                    .getElementById("resultAmount")
+                    .innerText =
+                    Number(data.amount).toLocaleString(
+                        "en-IN"
+                    );
+
+
+                document
+                    .getElementById("resultCategory")
+                    .innerText =
+                    data.predicted_category;
+
+
+                document
+                    .getElementById("resultConfidence")
+                    .innerText =
+                    data.confidence;
+
+
+
+                // Show result
+
+                result.style.display = "block";
+
+
+            }
+
+
+            catch (err) {
+
+
+                error.innerText =
+                    "Error: " + err.message;
+
+
+                error.style.display = "block";
+
+
+            }
+
+
+            finally {
+
+
+                // --------------------------------------------------
+                // ENABLE BUTTON AGAIN
+                // --------------------------------------------------
+
+                button.disabled = false;
+
+                button.innerText =
+                    "Analyze Transaction";
+
+            }
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manual Review Center</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #172b4d;
+        }
+
+        .header {
+            background: #1f4775;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .navigation a {
+            display: inline-block;
+            background: #1f4775;
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 5px;
+            margin-right: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #1f4775;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .low {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .empty {
+            padding: 20px;
+            background: #eef7ee;
+            border-radius: 6px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="header">
+
+        <h1>AI Tax Compliance System</h1>
+
+        <p>Manual Review Center</p>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="navigation">
+
+            <a href="/">
+                Classification
+            </a>
+
+            <a href="/bulk-upload">
+                Bulk Upload
+            </a>
+
+            <a href="/dashboard">
+                Dashboard
+            </a>
+
+            <a href="/compliance">
+                Compliance
+            </a>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>
+                ⚠ Transactions Requiring Manual Review
+            </h2>
+
+            {% if transactions %}
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Transaction</th>
+
+                        <th>Amount</th>
+
+                        <th>Predicted Category</th>
+
+                        <th>AI Confidence</th>
+
+                        <th>Status</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for transaction in transactions %}
+
+                    <tr>
+
+                        <td>
+                            {{ transaction.id }}
+                        </td>
+
+                        <td>
+                            {{ transaction.transaction_description }}
+                        </td>
+
+                        <td>
+                            ₹{{ "%.2f"|format(transaction.amount) }}
+                        </td>
+
+                        <td>
+                            {{ transaction.tax_category }}
+                        </td>
+
+                        <td class="low">
+
+                            {{ transaction.confidence }}%
+
+                        </td>
+
+                        <td class="low">
+
+                            Manual Review Required
+
+                        </td>
+
+                        <td>
+
+    <form
+        method="POST"
+        action="/review/approve/{{ transaction.id }}"
+        style="display:inline;"
+    >
+
+        <button
+            type="submit"
+            style="
+                background:#198754;
+                color:white;
+                border:none;
+                padding:8px 12px;
+                border-radius:5px;
+                cursor:pointer;
+                margin-bottom:6px;
+            "
+        >
+            ✓ Approve
+        </button>
+
+    </form>
+
+
+    <form
+        method="POST"
+        action="/review/change/{{ transaction.id }}"
+    >
+
+        <select
+            name="category"
+            required
+            style="
+                padding:7px;
+                border-radius:5px;
+                border:1px solid #ccc;
+                margin-bottom:5px;
+            "
+        >
+
+            <option value="">
+                Change Category
+            </option>
+
+            {% for category in categories %}
+
+                <option value="{{ category }}">
+                    {{ category }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <br>
+
+        <button
+            type="submit"
+            style="
+                background:#1f4775;
+                color:white;
+                border:none;
+                padding:8px 12px;
+                border-radius:5px;
+                cursor:pointer;
+            "
+        >
+            Change & Approve
+        </button>
+
+    </form>
+
+</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="empty">
+
+                ✅ No transactions currently require
+                manual review.
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

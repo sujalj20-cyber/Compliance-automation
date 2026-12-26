@@ -1,0 +1,31 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Setup check",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/setup_check.py",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Run OCR Agent on a file/folder",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/ocr_agent.py",
+            "console": "integratedTerminal",
+            "args": [
+                "${input:targetPath}",
+                "-o",
+                "result.json"
+            ]
+        }
+    ],
+    "inputs": [
+        {
+            "id": "targetPath",
+            "type": "promptString",
+            "description": "Path to the file or folder to OCR"
+        }
+    ]
+}
